@@ -6,6 +6,15 @@ export default defineNuxtConfig({
   components: [{ path: "~/components", pathPrefix: false }],
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
+  routeRules: {
+    "/api/campaigns/**": { headers: { "cache-control": "private, no-store" } },
+    "/app/campaigns/**": {
+      headers: {
+        "cache-control": "private, no-store",
+        "referrer-policy": "no-referrer",
+      },
+    },
+  },
   hub: {
     db: {
       dialect: "postgresql",
