@@ -3,6 +3,12 @@ const { user } = useUserSession();
 
 const shortcuts = computed(() => [
   {
+    title: "Campaigns",
+    description: "Create a campaign or open one you’ve joined.",
+    icon: "i-lucide-scroll",
+    to: "/app/campaigns",
+  },
+  {
     title: "Private notes",
     description: "Create and manage notes that only you can access.",
     icon: "i-lucide-notebook-pen",
