@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { test } from "node:test";
 import postgres from "postgres";
+import { retryRateLimitedSignUp } from "./helpers/campaign-auth";
 
 // Point this at a running app backed by a disposable, migrated PostgreSQL database.
 const origin = process.env.CAMPAIGN_TEST_ORIGIN;
@@ -51,11 +52,13 @@ test(
 
     async function register(name: string) {
       const email = `${name}-${suffix}@example.com`;
-      const response = await request("/api/auth/sign-up/email", "", "POST", {
-        name,
-        email,
-        password,
-      });
+      const response = await retryRateLimitedSignUp(() =>
+        request("/api/auth/sign-up/email", "", "POST", {
+          name,
+          email,
+          password,
+        }),
+      );
       assert.equal(response.status, 200, await response.clone().text());
       const { user } = await response.json();
       return { email, id: user.id, cookie: sessionCookie(response) };

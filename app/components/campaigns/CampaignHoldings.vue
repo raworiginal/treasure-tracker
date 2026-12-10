@@ -3,19 +3,27 @@ import type { FormSubmitEvent } from "@nuxt/ui";
 import type { z } from "zod";
 import { formatCopper } from "~~/shared/campaigns/coins";
 import type { CampaignHoldings } from "~~/shared/campaigns/holdings";
+import type { LedgerEntry } from "~~/shared/campaigns/ledger";
 import { createCharacterSchema } from "~~/shared/campaigns/schemas/campaign";
+import type { CampaignRole } from "~~/shared/campaigns/types";
 
 const props = defineProps<{
   campaignId: string;
-  canCreateCharacter: boolean;
+  role: CampaignRole;
 }>();
 
 const campaignApi = `/api/campaigns/${props.campaignId}`;
-const {
-  data: holdings,
-  error,
-  refresh,
-} = await useFetch<CampaignHoldings>(`${campaignApi}/holdings`);
+const [
+  { data: holdings, error, refresh },
+  { data: entries, error: historyError, refresh: refreshHistory },
+] = await Promise.all([
+  useFetch<CampaignHoldings>(`${campaignApi}/holdings`),
+  useFetch<LedgerEntry[]>(`${campaignApi}/ledger`),
+]);
+
+async function refreshAfterMovement() {
+  await Promise.all([refresh(), refreshHistory()]);
+}
 
 const form = reactive({ name: "" });
 const creating = ref(false);
@@ -81,7 +89,7 @@ async function createCharacter(
         <h3 id="characters-heading" class="text-lg font-semibold">
           Characters
         </h3>
-        <UCard v-if="canCreateCharacter && !hasOwnCharacter">
+        <UCard v-if="role !== 'dm' && !hasOwnCharacter">
           <UForm
             :schema="createCharacterSchema"
             :state="form"
@@ -129,6 +137,17 @@ async function createCharacter(
           </li>
         </ul>
       </section>
+      <CampaignCoinForm
+        :campaign-id="campaignId"
+        :role="role"
+        :characters="holdings.characters"
+        @completed="refreshAfterMovement"
+      />
     </template>
   </section>
+  <CampaignHistory
+    :entries="entries"
+    :failed="!!historyError"
+    @retry="refreshHistory()"
+  />
 </template>

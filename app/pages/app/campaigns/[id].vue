@@ -75,10 +75,7 @@ async function assignTreasurer(userId: string) {
         </p>
       </header>
 
-      <CampaignHoldings
-        :campaign-id="campaign.id"
-        :can-create-character="campaign.role !== 'dm'"
-      />
+      <CampaignHoldings :campaign-id="campaign.id" :role="campaign.role" />
 
       <UCard v-if="joinLink">
         <div class="space-y-4">
