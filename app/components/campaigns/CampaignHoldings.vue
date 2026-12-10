@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from "@nuxt/ui";
 import type { z } from "zod";
-import { formatCopper } from "~~/shared/campaigns/coins";
+import { formatGoldBalance } from "~~/shared/campaigns/coins";
 import type { CampaignHoldings } from "~~/shared/campaigns/holdings";
 import type { LedgerEntry } from "~~/shared/campaigns/ledger";
 import { createCharacterSchema } from "~~/shared/campaigns/schemas/campaign";
@@ -76,7 +76,7 @@ async function createCharacter(
         <UCard>
           <h3 class="font-semibold">Party purse</h3>
           <p class="mt-2 text-sm text-muted">
-            {{ formatCopper(holdings.purseCopper) }}
+            {{ formatGoldBalance(holdings.purseCopper) }}
           </p>
         </UCard>
         <UCard>
@@ -129,7 +129,7 @@ async function createCharacter(
               </p>
               <p v-else class="text-sm text-muted">No player assigned</p>
               <p class="mt-3 text-sm">
-                Balance: {{ formatCopper(character.balanceCopper) }}
+                Balance: {{ formatGoldBalance(character.balanceCopper) }}
               </p>
               <h5 class="mt-3 text-sm font-medium">Inventory</h5>
               <CampaignInventory :items="character.inventory" />

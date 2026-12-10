@@ -302,7 +302,7 @@ test(
         assert.equal(page.status, 200);
         assert.match(
           await page.text(),
-          /9 sp and 7 cp[\s\S]*Campaign history[\s\S]*Torches/,
+          /Balance: 0\.97 gp[\s\S]*Campaign history[\s\S]*Torches/,
         );
       },
     );

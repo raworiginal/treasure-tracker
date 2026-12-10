@@ -20,10 +20,25 @@ export function toCopper(coins: CoinCounts): number {
 
 const coinList = new Intl.ListFormat("en", { type: "conjunction" });
 
-export function formatCopper(copper: number): string {
+function assertWholeCopper(copper: number) {
   if (!Number.isSafeInteger(copper) || copper < 0) {
     throw new RangeError("Expected a nonnegative whole-copper amount.");
   }
+}
+
+export function formatGoldBalance(copper: number): string {
+  assertWholeCopper(copper);
+
+  // Format the remainder separately to preserve every copper at large balances.
+  const remainder = copper % copperPerCoin.gp;
+  const gold = (copper - remainder) / copperPerCoin.gp;
+  if (remainder === 0) return `${gold} gp`;
+  const fraction = String(remainder).padStart(2, "0").replace(/0$/, "");
+  return `${gold}.${fraction} gp`;
+}
+
+export function formatCopper(copper: number): string {
+  assertWholeCopper(copper);
 
   const parts: string[] = [];
   let remaining = copper;

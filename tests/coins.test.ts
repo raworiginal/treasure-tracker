@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatCopper, toCopper } from "../shared/campaigns/coins";
+import {
+  formatCopper,
+  formatGoldBalance,
+  toCopper,
+} from "../shared/campaigns/coins";
 
 test("converts and formats exact whole copper across all denominations", () => {
   assert.equal(toCopper({ pp: 2, gp: 1, sp: 4, cp: 9 }), 2149);
@@ -19,10 +23,23 @@ test("converts and formats exact whole copper across all denominations", () => {
   );
 });
 
+test("formats a whole-copper balance in gold without rounding", () => {
+  assert.equal(formatGoldBalance(0), "0 gp");
+  assert.equal(formatGoldBalance(1), "0.01 gp");
+  assert.equal(formatGoldBalance(97), "0.97 gp");
+  assert.equal(formatGoldBalance(100), "1 gp");
+  assert.equal(formatGoldBalance(110), "1.1 gp");
+  assert.equal(
+    formatGoldBalance(Number.MAX_SAFE_INTEGER),
+    "90071992547409.91 gp",
+  );
+});
+
 test("rejects fractional, negative and unsafe coin amounts", () => {
   for (const invalid of [-1, 0.1, Infinity, NaN, Number.MAX_SAFE_INTEGER + 1]) {
     assert.throws(() => toCopper({ cp: invalid }), RangeError);
     assert.throws(() => formatCopper(invalid), RangeError);
+    assert.throws(() => formatGoldBalance(invalid), RangeError);
   }
   assert.throws(
     () => toCopper({ gp: 1, cp: Number.MAX_SAFE_INTEGER }),

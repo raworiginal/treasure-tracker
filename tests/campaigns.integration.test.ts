@@ -230,7 +230,7 @@ test(
     assert.match(holdingsHtml, /Party purse/);
     assert.match(holdingsHtml, /Shared inventory/);
     assert.match(holdingsHtml, /Your character/);
-    assert.match(holdingsHtml, /Balance: 0 cp/);
+    assert.match(holdingsHtml, /Balance: 0 gp/);
     assert.match(holdingsHtml, /Inventory is empty/);
     assert.doesNotMatch(holdingsHtml, /Create character/);
     assert.equal(
@@ -384,8 +384,8 @@ test(
           const response = await request(page, playerCookie);
           assert.equal(response.status, 200);
           const html = await response.text();
-          assert.match(html, /Balance: 9 sp and 7 cp/);
-          assert.match(html, /Party purse<\/h3>\s*<p[^>]*>1 pp<\/p>/);
+          assert.match(html, /Balance: 0\.97 gp/);
+          assert.match(html, /Party purse<\/h3>\s*<p[^>]*>10 gp<\/p>/);
           assert.match(html, /Silver dagger/);
           assert.match(html, /Climbing rope/);
         } finally {
