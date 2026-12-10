@@ -73,6 +73,12 @@ async function assignTreasurer(userId: string) {
         <p class="text-muted">
           Your role: {{ campaignRoleLabels[campaign.role] }}
         </p>
+        <NuxtLink
+          :to="`/app/campaigns/shops/${campaign.id}`"
+          class="text-sm font-medium text-primary"
+        >
+          Shops
+        </NuxtLink>
       </header>
 
       <CampaignHoldings :campaign-id="campaign.id" :role="campaign.role" />
